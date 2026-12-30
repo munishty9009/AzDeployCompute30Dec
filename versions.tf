@@ -10,7 +10,7 @@ terraform {
     resource_group_name  = "TfStateFiles"
     storage_account_name = "tfstatefiles2610"
     container_name       = "tfstatefiles"
-    key                  = "${var.applicatio_name}.tfstate"
+    key                  = "${var.application_name}.tfstate"
     use_oidc             = true
     use_azuread_auth     = true
   }
