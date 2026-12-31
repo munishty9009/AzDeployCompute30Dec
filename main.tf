@@ -109,5 +109,5 @@ resource "azuread_group_member" "member2" {
 resource "azurerm_role_assignment" "entra_id_user_login" {
   scope = azurerm_windows_virtual_machine.main.id
   role_definition_name = "Virtual Machine User Login"
-  principal_id = "azuread_group.group1.id" 
+  principal_id = azuread_group.group1.id
 }
