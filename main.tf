@@ -101,9 +101,9 @@ resource "azuread_group" "group1" {
 }
 resource "azuread_group_member" "member1" {
   group_object_id  = azuread_group.group1.id
-  member_object_id = ["fd0dcb4a-b952-4980-b8c0-d5bbbed91d31"]
+  member_object_id = "fd0dcb4a-b952-4980-b8c0-d5bbbed91d31"
 }
 resource "azuread_group_member" "member2" {
   group_object_id  = azuread_group.group1.id
-  member_object_id = ["9d597895-4a0c-4a28-9e0b-4e2fd5da1ca6"]
+  member_object_id = "9d597895-4a0c-4a28-9e0b-4e2fd5da1ca6"
 }
