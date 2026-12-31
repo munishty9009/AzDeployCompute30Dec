@@ -96,6 +96,6 @@ resource "azurerm_role_assignment" "entra_id_user_login" {
 }
 resource "azuread_group" "group1" {
   display_name     = "${var.application_name}-remote-access-users"
-  owners           = [fd0dcb4a-b952-4980-b8c0-d5bbbed91d31]
+  owners           = "fd0dcb4a-b952-4980-b8c0-d5bbbed91d31"
   security_enabled = true
 }
