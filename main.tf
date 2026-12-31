@@ -58,3 +58,18 @@ resource "azurerm_public_ip" "main" {
     environment = "Production"
   }
 }
+resource "azurerm_network_interface" "main" {
+  name                = "nic1-${var.application_name}"
+  location            = azurerm_resource_group.main.location
+  resource_group_name = azurerm_resource_group.main.name
+
+  ip_configuration {
+    name                          = "internal"
+    subnet_id                     = azurerm_subnet.subnet1.id
+    private_ip_address_allocation = "Dynamic"
+  }
+}
+resource "azurerm_subnet_network_security_group_association" "main" {
+  subnet_id                 = azurerm_subnet.Subnet1.id
+  network_security_group_id = azurerm_network_security_group.nsg1.id
+}
