@@ -93,5 +93,9 @@ resource "azurerm_role_assignment" "entra_id_user_login" {
   scope = azurerm_windows_virtual_machine.main.id
   role_definition_name = "Virtual Machine User Login"
   principal_id = "fd0dcb4a-b952-4980-b8c0-d5bbbed91d31" 
-
+}
+resource "azuread_group" "group1" {
+  display_name     = "${var.application_name}-remote-access-users"
+  owners           = ["fd0dcb4a-b952-4980-b8c0-d5bbbed91d31"]
+  security_enabled = true
 }
