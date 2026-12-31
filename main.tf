@@ -73,7 +73,7 @@ resource "azurerm_subnet_network_security_group_association" "main" {
   subnet_id                 = azurerm_subnet.Subnet1.id
   network_security_group_id = azurerm_network_security_group.nsg1.id
 }
-resource "azurerm_windows_virtual_machine" "example" {
+resource "azurerm_windows_virtual_machine" "main" {
   name                = "vm${var.application_name}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
