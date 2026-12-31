@@ -65,7 +65,7 @@ resource "azurerm_network_interface" "main" {
 
   ip_configuration {
     name                          = "internal"
-    subnet_id                     = azurerm_subnet.subnet1.id
+    subnet_id                     = azurerm_subnet.Subnet1.id
     private_ip_address_allocation = "Dynamic"
   }
 }
