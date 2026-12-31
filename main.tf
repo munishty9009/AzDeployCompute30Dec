@@ -82,3 +82,10 @@ resource "azurerm_windows_virtual_machine" "main" {
     type= "SystemAssigned"
   }
 }
+resource "azurerm_virtual_machine_extension" "EntraLogin" {
+  name                 = "AADLoginForWindows"
+  virtual_machine_id   = azurerm_windows_virtual_machine.main.id
+  publisher            = "Microsoft.Azure.ActiveDirectory"
+  type                 = "AADLoginForWindows"
+  type_handler_version = "1.0"
+}
