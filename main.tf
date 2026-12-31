@@ -90,7 +90,7 @@ resource "azurerm_virtual_machine_extension" "EntraLogin" {
   type_handler_version = "1.0"
 }
 resource "azurerm_role_assignment" "entra_id_user_login" {
-  scope = azurerm_windows_virtual_machine.main.name
+  scope = azurerm_windows_virtual_machine.main.id
   role_definition_name = "Virtual Machine User Login"
   principal_id = "munishty9009@muntyagiigmail.onmicrosoft.com" 
 
