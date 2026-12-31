@@ -5,7 +5,12 @@ terraform {
       source  = "hashicorp/azurerm"
       version = "=5.0.0"
     }
+    azuread = {
+      source  = "hashicorp/azuread"
+      version = "~> 3.1.0"
+    }
   }
+    
   backend "azurerm" {
     resource_group_name  = "TfStateFiles"
     storage_account_name = "tfstatefiles2610"
@@ -13,15 +18,6 @@ terraform {
     key                  = "AzDeployCompute30Dec.tfstate"
     use_oidc             = true
     use_azuread_auth     = true
-  }
-}
-
-terraform {
-  required_providers {
-    azuread = {
-      source  = "hashicorp/azuread"
-      version = "~> 3.1.0"
-    }
   }
 }
 
