@@ -32,3 +32,19 @@ resource "azurerm_subnet" "Subnet4" {
   virtual_network_name = azurerm_virtual_network.main.name
   address_prefixes     = ["25.0.3.0/24"]
 }
+resource "azurerm_network_security_group" "nsg1" {
+  name                = "nsg1-${var.application_name}"
+  location            = azurerm_resource_group.main.location
+  resource_group_name = azurerm_resource_group.main.name
+  security_rule {
+    name                       = "AllowSSH"
+    priority                   = 100
+    direction                  = "Inbound"
+    access                     = "Allow"
+    protocol                   = "Tcp"
+    source_port_range          = "*"
+    destination_port_range     = "22"
+    source_address_prefix      = "*"
+    destination_address_prefix = "*"
+  }
+}
