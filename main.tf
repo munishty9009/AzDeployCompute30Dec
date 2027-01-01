@@ -60,9 +60,9 @@ resource "azurerm_windows_virtual_machine" "main" {
   name                = "vm${var.application_name}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
-  size                = "Standard_B1s"
-  admin_username      = "adminuser"
-  admin_password      = "Naman#123"
+  size                = var.vm_size
+  admin_username      = var.user_name
+  admin_password      = var.password
   network_interface_ids = [
     azurerm_network_interface.main.id,
   ]
@@ -104,19 +104,9 @@ data "azuread_user" "members_object_id" {
 
 resource "azuread_group_member" "members_to_add" {
   count =length(var.members)
-
   group_object_id  = azuread_group.group1.object_id
   member_object_id = data.azuread_user.members_object_id[count.index].object_id
 }
-
-
-/*
-resource "azuread_group_member" "member2" {
-  group_object_id  = azuread_group.group1.object_id
-  member_object_id = "9d597895-4a0c-4a28-9e0b-4e2fd5da1ca6"
-}
-*/
-
 
 resource "azurerm_role_assignment" "entra_id_user_login" {
   scope = azurerm_windows_virtual_machine.main.id

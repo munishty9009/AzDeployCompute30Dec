@@ -7,6 +7,15 @@ variable "primary_location" {
 variable "environment_name" {
   type = string
 }
+variable "user_name" {
+  type = string
+}
+variable "password" {
+  type = string
+}
 variable "members" {
   type = list(string)
-  }
+}
+variable "vm_size" {
+    type = string
+}
