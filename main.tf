@@ -98,7 +98,7 @@ resource "azuread_group" "group1" {
 data "azuread_user" "members_object_id" {
  count = length (var.members)
 
- object_id = var.members[count.index].object_id
+ user_principal_name = var.members[count.index]
 }
 
 
