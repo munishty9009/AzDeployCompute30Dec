@@ -7,3 +7,6 @@ variable "primary_location" {
 variable "environment_name" {
   type = string
 }
+variable "members" {
+  type = list(string)
+  }
