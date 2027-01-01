@@ -100,8 +100,6 @@ data "azuread_user" "members_object_id" {
 
  user_principal_name = var.members[count.index]
 }
-
-
 resource "azuread_group_member" "members_to_add" {
   count =length(var.members)
   group_object_id  = azuread_group.group1.object_id
